@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -21,16 +21,15 @@
  * questions.
  */
 
-// key: compiler.err.unconditional.pattern.and.both.boolean.values
-// key: compiler.note.preview.filename
-// key: compiler.note.preview.recompile
-// options: --enable-preview --source ${jdk.version}
-public class UnconditionalPatternAndBothBoolean {
-    private int test(boolean sel) {
-        return switch (sel) {
-            case true -> 1;
-            case false -> 2;
-            case boolean b -> 3;
-        };
+package compiler.lib.template_framework;
+
+/**
+ * This exception is thrown when there is an internal error in the Template
+ * Framework.
+ */
+@SuppressWarnings("serial")
+public class InternalTemplateFrameworkException extends RuntimeException {
+    public InternalTemplateFrameworkException(String message) {
+        super("Internal exception in Template Framework, please file a bug:" + System.lineSeparator() + message);
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, 2026, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2023, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -21,16 +21,12 @@
  * questions.
  */
 
-package compiler.lib.template_framework;
+// key: compiler.err.selector.type.not.allowed
 
-/**
- * This exception is thrown when something goes wrong during Template
- * rendering, or in the use of any of its static methods.
- * It most likely indicates a wrong use of the Templates.
- */
-@SuppressWarnings("serial")
-public class RendererException extends RuntimeException {
-    RendererException(String message) {
-        super(message);
+public class SelectorTypeNotAllowed {
+    private void noLong(long sel) {
+        switch (sel) {
+            default -> {}
+        }
     }
 }
